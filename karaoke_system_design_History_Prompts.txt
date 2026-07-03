@@ -1,0 +1,35 @@
+LỊCH SỬ CÂU LỆNH ĐIỀU HƯỚNG AI 
+Vai trò: IT Consultant & System Analyst
+Chủ đề lựa chọn: Hệ thống Quản lý Chuỗi Phòng hát Karaoke (Karaoke Booking & POS)
+--------------------------------------------------------------------------------
+
+[PROMPT 1 - THIẾT LẬP BỐI CẢNH & KHUNG TÀI LIỆU]
+"Chào bạn, bạn sẽ đóng vai trò là một Chuyên gia phân tích hệ thống (System Analyst) và Cố vấn IT cấp cao. Tôi cần bạn hỗ trợ tôi thiết kế một bản Tài liệu Đặc tả Yêu cầu Phần mềm (SRS) hoàn chỉnh cho dự án: 'Hệ thống Quản lý Chuỗi Phòng hát Karaoke (Karaoke Booking & POS)'.
+Hệ thống này bắt buộc phải đáp ứng bối cảnh sau:
+- Có ít nhất 3 phân hệ cốt lõi: (1) Phân hệ Đặt phòng & Lịch trống (Booking & Scheduling), (2) Phân hệ Bán hàng & Tính tiền tại quầy (POS & Billing), (3) Phân hệ Quản lý Kho & Trạng thái phòng (Inventory & Room Management).
+- Có ít nhất 3 đối tượng sử dụng (Actors): Khách hàng (Customer), Nhân viên phục vụ/Thu ngân (Staff/Cashier), và Quản lý chuỗi (Manager).
+Trước hết, hãy đưa cho tôi cấu trúc khung (Outline) chi tiết của một tài liệu SRS chuẩn nghiệp vụ quốc tế dành cho hệ thống này."
+
+[PROMPT 2 - CHI TIẾT HÓA TỔNG QUAN VÀ USER STORIES SƠ BỘ]
+"Khung cấu trúc rất tốt. Bây giờ, hãy viết chi tiết Phần 1: Tổng quan dự án (Mục tiêu, Phạm vi) và Phần 2: Đặc tả chức năng dưới dạng User Stories cho cả 3 nhóm Actors (Khách hàng, Nhân viên, Quản lý). Với mỗi Actor, hãy viết ít nhất 3 User Stories theo chuẩn cấu trúc: 'As a... I want to... So that...'. Đảm bảo các User Stories phải bao quát được 3 phân hệ cốt lõi đã nêu ở Prompt 1."
+
+[PROMPT 3 - ĐIỀU CHỈNH VÀ LÀM SÂU SẮC NGHIỆP VỤ (ITERATIVE REFINEMENT)]
+"Tôi nhận thấy các User Stories của Nhân viên phục vụ hiện tại còn khá chung chung. Hãy chỉnh sửa và làm sâu sắc thêm nghiệp vụ cho tôi bằng cách bổ sung các quy tắc ràng buộc thực tế (Validation Rules) sau đây vào quy trình:
+1. Khi Nhân viên chuyển trạng thái phòng từ 'Trống' sang 'Đang sử dụng', hệ thống phải tự động ghi nhận thời gian bắt đầu chính xác đến từng giây để tính tiền giờ.
+2. Áp dụng chính sách giá linh hoạt: Giá phòng giờ vàng (Happy Hour từ 10:00 - 16:00) sẽ được giảm 30% so với giá gốc.
+3. Khi lập hóa đơn thanh toán, hệ thống phải tự động trừ số lượng nguyên vật liệu (bia, nước ngọt, snack) trong kho dựa trên danh mục đồ ăn/uống mà khách đã gọi tại phòng đó."
+
+[PROMPT 4 - XÂY DỰNG SƠ ĐỒ KIẾN TRÚC SỬ DỤNG MERMAID CODE]
+"Tuyệt vời, nghiệp vụ đã rất thực tế. Bây giờ, hãy chuyển sang Phần 3: Sơ đồ kiến trúc và Mô hình hóa dữ liệu. Hãy tạo cho tôi mã nguồn Mermaid (Mermaid Code) cho hai sơ đồ sau:
+1. Sơ đồ Use Case (Use Case Diagram): Thể hiện rõ mối quan hệ giữa 3 Actors với các chức năng chính của 3 phân hệ.
+2. Sơ đồ Quan hệ Thực thể (ERD): Định nghĩa các thực thể chính như Khách hàng (Customers), Phòng (Rooms), Đặt phòng (Bookings), Hóa đơn (Invoices), Chi tiết hóa đơn (InvoiceDetails), Vật tư/Sản phẩm (Products), và Kho (Inventory). Hãy chỉ rõ các mối quan hệ 1-N, N-N giữa các bảng."
+
+[PROMPT 5 - TỐI ƯU HÓA SƠ ĐỒ ERD VÀ BỔ SUNG THUỘC TÍNH RÀNG BUỘC]
+"Sơ đồ ERD cơ bản đã tốt nhưng cần chuẩn hóa kỹ thuật hơn. Hãy cập nhật lại mã Mermaid cho ERD và bổ sung các điểm sau:
+1. Thêm thuộc tính trạng thái (Status) cho bảng Rooms (Trống, Đang hát, Đang dọn dẹp, Bảo trì).
+2. Thêm khóa ngoại (Foreign Keys) rõ ràng giữa các bảng để đảm bảo tính toàn vẹn dữ liệu.
+3. Thêm bảng Nhật ký Kho (InventoryLog) để theo dõi lịch sử xuất nhập kho khi nhân viên cập nhật vật tư hoặc khi hệ thống tự động trừ kho khi thanh toán hóa đơn."
+
+[PROMPT 6 - HOÀN THIỆN YÊU CẦU PHI CHỨC NĂNG & TỔNG HỢP TÀI LIỆU SRS CHUẨN SẠCH]
+"Hãy viết tiếp Phần 4: Yêu cầu phi chức năng (Hiệu năng hệ thống xử lý thanh toán dưới 2 giây, tính bảo mật phân quyền RBAC sâu sắc cho Quản lý vs Nhân viên, khả năng mở rộng chuỗi phòng). 
+Cuối cùng, hãy tổng hợp tất cả các phần trên thành một bản Tài liệu Đặc tả Hệ thống (SRS) hoàn chỉnh, liền mạch, chuyên nghiệp. Lưu ý loại bỏ toàn bộ các câu thoại giao tiếp thừa của AI (như 'Dưới đây là...', 'Tôi hy vọng...'), chỉ giữ lại nội dung tài liệu kỹ thuật."
